@@ -1,0 +1,18 @@
+---
+type: index
+up: "[[Home_llm-wiki-colab]]"
+---
+
+# Log — llm-wiki-colab
+
+Chronological record of wiki activity.
+
+## [2026-07-22] create | Wiki initialized
+- by: Chris Sweet via claude-code
+- Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
+
+## [2026-07-22] ingest | Seeded the plugin plan, lessons, and curated template pages
+- by: Chris Sweet via claude-code
+- Filed the plugin's own memory: [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture) (the packaging decision), [Lessons-Learned](Lessons-Learned) (bugs and insights from the build), and [Build-Status](Build-Status) (v1 status).
+- Transferred a curated set of foundation, mechanism, lesson, and limitation pages from the [`crcresearch/llm-wiki-memory-template`](https://github.com/crcresearch/llm-wiki-memory-template) wiki, adapted for the plugin: `.llm-wiki/` in place of `wiki/<repo>.wiki/`, gate and script paths under `core/`, and dead links to template-only pages removed.
+- Skipped template-only machinery the plugin retires (sync/manifest, instantiate, template-vs-derived, adopt) and the template-project field reports (the model_fusion analyses, OKF alignment, the microelectronics applied example, implementation-status and corrections-log).

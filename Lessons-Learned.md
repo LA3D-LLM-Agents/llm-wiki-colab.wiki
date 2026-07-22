@@ -1,0 +1,45 @@
+---
+type: synthesis
+up: "[[Plugin-Packaging-Architecture]]"
+related: ["[[Build-Status]]", "[[Lesson-Parallel-File-Drift]]", "[[Lesson-Validation-Methodology]]"]
+tags: [plugin, lessons]
+---
+
+# Lessons learned building the plugin
+
+Bugs and insights from packaging the template as a plugin (2026-07-22). These are the plugin-specific counterparts to the transferred engineering lessons; each links to its template sibling where one applies.
+
+## Per-machine install forces strict opt-in
+
+A Claude Code plugin installs per machine (user scope), so its `SessionStart` hook fires in every repo. The ported `ensure-wiki.py` auto-cloned the wiki whenever `.llm-wiki/` was absent and the repo had any GitHub wiki, so a globally-installed plugin would attach in every wiki-bearing repo, the opposite of opt-in. Fix: the hook is now strict opt-in (present -> fast-forward; absent -> silent, no clone), and attaching lives only in `/wiki-init`. Lesson: a globally-installed hook must treat "absent" as "not opted in," never as "go fetch it."
+
+## Attach must not re-scaffold a populated wiki
+
+`/wiki-init --github` ran create mode after cloning, which overwrote a customized `SCHEMA` with the template default. It was benign only when the wiki's SCHEMA already equaled the template. Fix: re-detect mode after the clone, so attaching to an already-populated wiki runs update mode (append-missing-only), never overwriting.
+
+## A marketplace install must be self-contained
+
+The adapter's hooks and commands reference `${CLAUDE_PLUGIN_ROOT}/core/...`, but `core/` was gitignored and so missing from the pushed repo, so a remote install would have been broken. Fix: commit the assembled `core/` into `adapters/claude-code/core/` (root `core/` stays edit-canonical; `package.sh` re-syncs), guarded by a CI drift check. This is the two-file-drift footgun from [Lesson-Parallel-File-Drift](Lesson-Parallel-File-Drift), one level up.
+
+## Check against what actually exists
+
+`/wiki-doctor`'s spec called for a `wiki_push` dry-run, which does not exist. Replaced with a runnable reachability + clean-tree (push-ready) check. Lesson: a diagnostic that references a capability the code lacks is worse than no check, it reports green on a fiction.
+
+## Timing-sensitive tests need a retry, not a rewrite
+
+The `wiki_push` race/retry scenarios flake under load (macOS git-index timing) though they pass 10/10 standalone. The runner retries that suite up to three times; the deterministic `test_*.sh` are never retried, so real regressions still fail hard. See [Lesson-Validation-Methodology](Lesson-Validation-Methodology).
+
+## init-wiki.sh needed real surgery, not a repath
+
+Porting the scaffolder required removing its `CLAUDE.md` writer (guidance rides the hook) and its `wiki/`-assuming WIKI-INDEX registration (it would have written into the project root, a footprint), repathing to `.llm-wiki/`, and fixing the ported lib-source path. Related: [Lesson-Gitignore-Anchor-Propagation](Lesson-Gitignore-Anchor-Propagation) (paths that silently anchor to the wrong repo).
+
+## Process lessons
+
+- **Name collisions bite.** A pre-existing, unrelated `LA3D/llm-wiki-colab` (an ontology/SHACL repo, different org) shares this name; a local clone landed there first and the scaffold had to be backed out. Verify the remote before writing.
+- **Headless and interactive quotas differ.** The live-session test could not be driven headlessly because the `ANTHROPIC_API_KEY` was over its usage limit; an interactive claude.ai session (different quota) is unaffected. The hooks' output was verified by running them directly.
+- **Shell portability.** zsh does not word-split unquoted variables like bash; list-driven loops need newline lists or arrays. Cousin of [Lesson-Bash32-Empty-Array-Hazard](Lesson-Bash32-Empty-Array-Hazard).
+
+## See also
+
+- [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture), [Build-Status](Build-Status)
+- Template siblings: [Lesson-Parallel-File-Drift](Lesson-Parallel-File-Drift), [Lesson-Hook-Type-Matters](Lesson-Hook-Type-Matters), [Lesson-Gitignore-Anchor-Propagation](Lesson-Gitignore-Anchor-Propagation), [Lesson-Bash32-Empty-Array-Hazard](Lesson-Bash32-Empty-Array-Hazard), [Lesson-Validation-Methodology](Lesson-Validation-Methodology)

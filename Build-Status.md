@@ -1,0 +1,35 @@
+---
+type: index
+up: "[[Plugin-Packaging-Architecture]]"
+related: ["[[Lessons-Learned]]"]
+tags: [plugin, status]
+---
+
+# Build status
+
+Current state of the llm-wiki plugin. v1 scope: the Claude Code adapter only (the MCP server and Cursor adapter are deferred).
+
+## Shipped and verified (v1)
+
+- **Monorepo**: `core/` + `adapters/claude-code/` + `.claude-plugin/marketplace.json`.
+- **Remotely installable and self-contained**: `/plugin marketplace add LA3D-LLM-Agents/llm-wiki-colab` then `install llm-wiki@llm-wiki-colab` loads 5 commands, 3 skills, and both hooks; `core/` ships in the install (verified live).
+- **Strict opt-in `SessionStart` hooks**: silent when `.llm-wiki/` is absent; fast-forward + orientation (index + last-5 log) when present. Verified by running the installed hooks (a full model turn was blocked only by an API usage limit).
+- **`/wiki-init`**: create mode scaffolds `.llm-wiki/`; `--github` attaches an existing wiki in update mode (no SCHEMA clobber); state-3 prompts to create the first page.
+- **`/wiki-doctor`**: a real `core/scripts/wiki-doctor.sh` self-check (plugin root, gates, hooks, `.llm-wiki/` attachment, KG deps, remote reachability, orientation dry-run). Verified all-green against a fresh install.
+- **Tests + CI**: `tests/` (manifest + path-integrity, hook unit tests, `/wiki-init` footprint, `/wiki-doctor`, and the 10 `wiki-write-protocol` scenarios) green locally and in GitHub Actions, with a packaging drift guard.
+- **Footprint**: the instance repo's only touch is the `.llm-wiki/` gitignore line, no `CLAUDE.md`, no `WIKI-INDEX`.
+
+## Deferred (post-v1)
+
+- The neutral MCP server for wiki operations (see the MCP boundary in [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture)).
+- The Cursor adapter (the template's `.cursor/rules` exist upstream; v2).
+- Features-as-plugins (the template's `features/` subsystem).
+
+## Open items
+
+- The wiki-feature-*disabled* edge case (does `.wiki.git` fail cleanly to state-3, never serving the main repo?): unverified.
+- The live in-session hook-firing eyeball: to be confirmed in an interactive session (blocked here only by the API-key limit).
+
+## See also
+
+- [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture), [Lessons-Learned](Lessons-Learned)
