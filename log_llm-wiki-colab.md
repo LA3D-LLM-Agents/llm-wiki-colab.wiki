@@ -11,6 +11,12 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] update | SessionStart announces the attached wiki; plugin bumped to 0.1.1
+
+- by: Chris Sweet via claude-code
+- The SessionStart hook (`adapters/claude-code/hooks/session-start.sh`) now leads with a one-line status the model surfaces to the user: `llm-wiki: memory ACTIVE ... (namespace, N pages, M log entries)`. The absent case stays silent per the opt-in contract, so it never announces "no wiki" across unrelated repos (the user chose the silent no-wiki behavior over detect-and-prompt). Added `test_hooks.sh` coverage for the announcement plus the page/log counts; full suite and CI green. See [Build-Status](Build-Status).
+- Bumped the plugin to **0.1.1** (`adapters/claude-code/.claude-plugin/plugin.json`) so `/plugin marketplace update` version-detects the change instead of no-op'ing. Update path on an installed machine: `/plugin marketplace update llm-wiki-colab` then `/reload-plugins`; the announcement fires on the next **session start**, not on reload. Verified live: a fresh session reported "llm-wiki is active for this repo (26 pages, 8 log entries in namespace llm-wiki-colab)".
+
 ## [2026-07-22] update | Fixed the init-wiki attach quirk (no divergent commits); recovered Edge-Types
 
 - by: Chris Sweet via claude-code
