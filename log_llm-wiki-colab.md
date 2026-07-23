@@ -11,11 +11,12 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
-## [2026-07-22] update | SessionStart announces the attached wiki; plugin bumped to 0.1.1
+## [2026-07-22] update | SessionStart announces the attached wiki (systemMessage banner); plugin 0.1.2
 
 - by: Chris Sweet via claude-code
-- The SessionStart hook (`adapters/claude-code/hooks/session-start.sh`) now leads with a one-line status the model surfaces to the user: `llm-wiki: memory ACTIVE ... (namespace, N pages, M log entries)`. The absent case stays silent per the opt-in contract, so it never announces "no wiki" across unrelated repos (the user chose the silent no-wiki behavior over detect-and-prompt). Added `test_hooks.sh` coverage for the announcement plus the page/log counts; full suite and CI green. See [Build-Status](Build-Status).
-- Bumped the plugin to **0.1.1** (`adapters/claude-code/.claude-plugin/plugin.json`) so `/plugin marketplace update` version-detects the change instead of no-op'ing. Update path on an installed machine: `/plugin marketplace update llm-wiki-colab` then `/reload-plugins`; the announcement fires on the next **session start**, not on reload. Verified live: a fresh session reported "llm-wiki is active for this repo (26 pages, 8 log entries in namespace llm-wiki-colab)".
+- The SessionStart hook (`adapters/claude-code/hooks/session-start.sh`) now emits one JSON object: a top-level `systemMessage` banner Claude Code renders straight to the user (`llm-wiki: durable memory active in <repo> (N pages, M log entries)`), plus `hookSpecificOutput.additionalContext` carrying the orientation, guidance, index, and last-5 log for the model. The absent case stays silent per the opt-in contract (the user chose silent-when-no-wiki over detect-and-prompt). `test_hooks.sh` asserts a single valid JSON object, the banner, the counts, and additionalContext; full suite and CI green. See [Build-Status](Build-Status), [Lessons-Learned](Lessons-Learned).
+- Delivery-mechanism fix (0.1.1 -> 0.1.2): the first cut printed the banner as a `<system-reminder>` on plain stdout and asked the model to repeat it. But a SessionStart hook's stdout is *model context*, not a user-visible channel, so it only appeared when the model happened to echo it (once, right after a `/reload-plugins`) and never on a fresh `claude` launch (no assistant turn exists yet). Moving the banner to the top-level `systemMessage` field makes it render deterministically, with no model involvement. Captured on [Lessons-Learned](Lessons-Learned).
+- Update path on an installed machine: `/plugin marketplace update llm-wiki-colab` then `/reload-plugins`; the banner fires on the next **session start**, not on reload. Live JSON verified: `systemMessage` = "llm-wiki: durable memory active in llm-wiki-colab (26 pages, ...)".
 
 ## [2026-07-22] update | Fixed the init-wiki attach quirk (no divergent commits); recovered Edge-Types
 

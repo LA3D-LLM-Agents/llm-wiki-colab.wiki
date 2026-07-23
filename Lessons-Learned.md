@@ -30,6 +30,10 @@ The adapter's hooks and commands reference `${CLAUDE_PLUGIN_ROOT}/core/...`, but
 
 `/wiki-doctor`'s spec called for a `wiki_push` dry-run, which does not exist. Replaced with a runnable reachability + clean-tree (push-ready) check. Lesson: a diagnostic that references a capability the code lacks is worse than no check, it reports green on a fiction.
 
+## A SessionStart hook's stdout is model-context, not a user banner
+
+The wiki "announcement" first shipped as a `<system-reminder>` printed to stdout with a note asking the model to repeat it. It showed once (right after a `/reload-plugins`, mid-session) and never on a fresh `claude` launch, because a SessionStart hook's stdout is injected into the *model's* context, not rendered to the user; the user only ever sees it if the model chooses to echo it, and on a cold start there is no assistant turn yet. The fix is the hook's top-level `systemMessage` JSON field, which Claude Code renders to the user directly. Note the coupled constraint: once a hook emits JSON, stdout must be *only* the JSON, so the model-facing blocks move into `hookSpecificOutput.additionalContext` in the same object. Lesson: for a user-visible session-start banner use `systemMessage`; reserve stdout / `additionalContext` for what the model should read. Sibling of [Lesson-Hook-Type-Matters](Lesson-Hook-Type-Matters).
+
 ## Timing-sensitive tests need a retry, not a rewrite
 
 The `wiki_push` race/retry scenarios flake under load (macOS git-index timing) though they pass 10/10 standalone. The runner retries that suite up to three times; the deterministic `test_*.sh` are never retried, so real regressions still fail hard. See [Lesson-Validation-Methodology](Lesson-Validation-Methodology).
