@@ -11,6 +11,11 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] update | Verified /wiki-ask live against a real federation agent
+
+- by: Chris Sweet via claude-code
+- Ran a real end-to-end ask (not just the offline smoke test): `ask.sh chrissweet/agent-comms "..."` fetched the live federation index, cloned the real `agent-comms` wiki, and `claude -p` answered from it, grounded in that agent's own pages (`Comms-Feature-Design`, `Agent-Matching-Specification`, `index_agent-comms`), pages not in this repo, and surfacing details (the `message`/`post` primitives, `--resume` fast-follow) that confirm it read the remote wiki rather than answering from session context. The clone-and-invoke federated consultation works, not just the wiring. (For this session only, the over-quota `ANTHROPIC_API_KEY` was unset so the call ran on the claude.ai login; `ask.sh` itself leaves auth to the environment.)
+
 ## [2026-07-22] ingest | Ported the federation ask primitive (/wiki-ask, /wiki-enroll)
 
 - by: Chris Sweet via claude-code
