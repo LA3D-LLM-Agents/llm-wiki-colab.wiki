@@ -11,6 +11,11 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] ingest | Ported the federation ask primitive (/wiki-ask, /wiki-enroll)
+
+- by: Chris Sweet via claude-code
+- Ported the template's `agent-comms` ask primitive: `core/scripts/agent-comms/ask.sh` (verbatim, a self-contained clone-and-invoke that self-injects the wiki Query preamble and clones remote wikis to a cache) and `enroll.sh` (repathed to `.llm-wiki/`). Added `/wiki-ask` (federation discovery + direct clone-and-invoke; the agent is the picker, never the TTY picker) and `/wiki-enroll` (publish an agent Card + the `nd-llm-wiki` discovery topic). `test_ask.sh` smoke-tests usage plus an offline direct-mode resolve/clone/invoke; `/wiki-doctor` gained a `jq`/`curl`/`gh` deps check. Full suite and CI green. This is the federated "answer a question from another agent's wiki" tier, and it transferred cleanly because `ask.sh` is path-independent of `.llm-wiki/`.
+
 ## [2026-07-22] update | Porting-discipline follow-up: reciprocity linter, mechanics test, command path fixes
 
 - by: Chris Sweet via claude-code
