@@ -21,6 +21,7 @@ Catalog of all wiki pages, organized by category.
 - [Wiki-LLM-Pattern](Wiki-LLM-Pattern): compounding wiki vs RAG; the three-layer architecture.
 - [Three-Operations](Three-Operations): Ingest, Query, Lint.
 - [Typed-Edges-and-Frontmatter](Typed-Edges-and-Frontmatter): frontmatter conventions; edges as interface operations.
+- [Edge-Types](Edge-Types): the canonical 16-predicate typed-edge vocabulary, referenced by the SCHEMA and by inline body annotations.
 
 ## Mechanisms (shipped by the plugin)
 - [Verification-Gate](Verification-Gate): four-criteria pre-commit gate.
