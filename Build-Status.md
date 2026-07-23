@@ -18,6 +18,7 @@ Current state of the llm-wiki plugin. v1 scope: the Claude Code adapter only (th
 - **`/wiki-doctor`**: a real `core/scripts/wiki-doctor.sh` self-check (plugin root, gates, hooks, `.llm-wiki/` attachment, KG deps, remote reachability, orientation dry-run). Verified all-green against a fresh install.
 - **Tests + CI**: `tests/` (manifest + path-integrity, hook unit tests, `/wiki-init` footprint, `/wiki-doctor`, and the 10 `wiki-write-protocol` scenarios) green locally and in GitHub Actions, with a packaging drift guard.
 - **Footprint**: the instance repo's only touch is the `.llm-wiki/` gitignore line, no `CLAUDE.md`, no `WIKI-INDEX`.
+- **Live session verified**: a real Claude Code session (on the claude.ai login, API key unset to dodge the quota) opened in the plugin repo received the SessionStart reminder and answered purely from it (no tools), quoting the wiki path `.llm-wiki/`, page titles from the 25-page index, and the most recent log entry.
 
 ## Deferred (post-v1)
 
@@ -28,7 +29,6 @@ Current state of the llm-wiki plugin. v1 scope: the Claude Code adapter only (th
 ## Open items
 
 - The wiki-feature-*disabled* edge case (does `.wiki.git` fail cleanly to state-3, never serving the main repo?): unverified.
-- The live in-session hook-firing eyeball: to be confirmed in an interactive session (blocked here only by the API-key limit).
 
 ## See also
 

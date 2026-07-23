@@ -11,6 +11,11 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] update | Live session verified: the SessionStart reminder fires
+
+- by: Chris Sweet via claude-code
+- Confirmed end to end in a real Claude Code session (on the claude.ai login, with the rate-limited API key unset) opened in the plugin repo with `.llm-wiki/` attached: the model received the SessionStart reminder and answered purely from it (no tools), quoting the wiki path `.llm-wiki/`, page titles from the 25-page index, and the most recent log entry. Closes the live in-session open item on [Build-Status](Build-Status).
+
 ## [2026-07-22] ingest | Seeded the plugin plan, lessons, and curated template pages
 - by: Chris Sweet via claude-code
 - Filed the plugin's own memory: [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture) (the packaging decision), [Lessons-Learned](Lessons-Learned) (bugs and insights from the build), and [Build-Status](Build-Status) (v1 status).
