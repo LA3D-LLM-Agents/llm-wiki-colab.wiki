@@ -11,6 +11,11 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] update | Frame the startup index as already-read (plugin 0.1.3)
+
+- by: Chris Sweet via claude-code
+- The SessionStart hook already injects the wiki index and the last-5 log into the model's context (10KB of `additionalContext`), but in-session the model would still answer "I haven't checked the index this session, let me look" and re-read the file. Nothing framed the injected block as the authoritative current index, and `guidance.md` said "start at the index" as if it were an action to perform. Fix: added an explicit orientation line (the index + last-5 log are in this session's context; treat the index as read; open `.llm-wiki/` page files only for their bodies) and reworded the wiki-maintenance Read bullet to match. Pure framing, the content was already delivered; bumped to 0.1.3 and re-synced core into the adapter via `package.sh`. See [Build-Status](Build-Status).
+
 ## [2026-07-22] update | SessionStart announces the attached wiki (systemMessage banner); plugin 0.1.2
 
 - by: Chris Sweet via claude-code
