@@ -11,6 +11,12 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] update | Fixed the init-wiki attach quirk (no divergent commits); recovered Edge-Types
+
+- by: Chris Sweet via claude-code
+- `init-wiki.sh` update-mode (attaching to an existing wiki) used to rewrite the SCHEMA, stamp pages, and append a gratuitous "frontmatter convention" log entry, then commit, un-pushed local commits that diverged a session's `.llm-wiki/` from the pushed wiki. Attach is now clone + gitignore + report, zero commits; added `test_attach_idempotent.sh` (a second `/wiki-init` leaves HEAD and the tree unchanged). See [Lessons-Learned](Lessons-Learned).
+- While resolving the divergence, recovered `Edge-Types.md` (the 16-predicate typed-edge vocabulary) that the original wiki seed had missed even though the SCHEMA and `Limitation-Inverse-Edges-Missing` reference it; added it to the wiki and index.
+
 ## [2026-07-22] update | Verified /wiki-ask live against a real federation agent
 
 - by: Chris Sweet via claude-code

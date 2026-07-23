@@ -38,6 +38,10 @@ The `wiki_push` race/retry scenarios flake under load (macOS git-index timing) t
 
 Porting the scaffolder required removing its `CLAUDE.md` writer (guidance rides the hook) and its `wiki/`-assuming WIKI-INDEX registration (it would have written into the project root, a footprint), repathing to `.llm-wiki/`, and fixing the ported lib-source path. Related: [Lesson-Gitignore-Anchor-Propagation](Lesson-Gitignore-Anchor-Propagation) (paths that silently anchor to the wrong repo).
 
+## Attach must not mutate or commit the wiki
+
+`/wiki-init` attaching to an existing wiki used to rewrite the SCHEMA, stamp pages, and append a gratuitous "frontmatter convention" log entry, then commit, un-pushed local commits that diverged a session's `.llm-wiki/` clone from the pushed remote (the SessionStart hook correctly flagged the divergence, exactly the write-protocol's `session-start-divergent` scenario). Fix: attach is now a no-op mutation, clone + gitignore + report, zero commits, and SCHEMA/convention drift is a `/wiki-lint` concern, not a silent attach side-effect. Lesson: a read-side operation (attach/orient) must never create local commits, or clones drift. (The all-10 `wiki-write-protocol` scenarios and `wiki_push` did port over and behaved correctly; the bug was `init-wiki.sh` creating the divergence, not the protocol failing to handle it.)
+
 ## Process lessons
 
 - **Name collisions bite.** A pre-existing, unrelated `LA3D/llm-wiki-colab` (an ontology/SHACL repo, different org) shares this name; a local clone landed there first and the scaffold had to be backed out. Verify the remote before writing.
