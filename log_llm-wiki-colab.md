@@ -11,6 +11,12 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] decision | Porting discipline: always port tested code, never reinvent
+
+- by: Chris Sweet via claude-code
+- Standing rule: where the template already ships functionality, port it (tested code that behaves as expected) and adapt only paths/framing; author fresh only what the plugin format genuinely requires. Recorded on [Lessons-Learned](Lessons-Learned).
+- Set after a sanity check found two misses in the build: the test harness was reinvented rather than ported, and `wiki-reciprocity.py` was not ported. Both are being corrected (porting reciprocity + evaluating the rest of the upstream test harness).
+
 ## [2026-07-22] update | Live session verified: the SessionStart reminder fires
 
 - by: Chris Sweet via claude-code

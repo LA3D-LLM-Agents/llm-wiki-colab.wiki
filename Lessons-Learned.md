@@ -9,6 +9,11 @@ tags: [plugin, lessons]
 
 Bugs and insights from packaging the template as a plugin (2026-07-22). These are the plugin-specific counterparts to the transferred engineering lessons; each links to its template sibling where one applies.
 
+## Always port, never reinvent
+
+Standing rule for this project: where the template already ships functionality, **port it** and adapt only paths/framing; author fresh only what the plugin format genuinely requires (manifests, `hooks.json`, packaging, the new `/wiki-init` and `/wiki-doctor` commands). Ported code is tested code that behaves as expected; reinventing it risks regressions the port avoids. This rule was set after a sanity check found the plugin had reinvented the test harness (a fresh `assert.sh` + `test_*.sh` instead of porting upstream's) and had skipped porting `wiki-reciprocity.py` entirely, both now being corrected.
+
+
 ## Per-machine install forces strict opt-in
 
 A Claude Code plugin installs per machine (user scope), so its `SessionStart` hook fires in every repo. The ported `ensure-wiki.py` auto-cloned the wiki whenever `.llm-wiki/` was absent and the repo had any GitHub wiki, so a globally-installed plugin would attach in every wiki-bearing repo, the opposite of opt-in. Fix: the hook is now strict opt-in (present -> fast-forward; absent -> silent, no clone), and attaching lives only in `/wiki-init`. Lesson: a globally-installed hook must treat "absent" as "not opted in," never as "go fetch it."
