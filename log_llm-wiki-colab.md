@@ -11,6 +11,11 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] update | Porting-discipline follow-up: reciprocity linter, mechanics test, command path fixes
+
+- by: Chris Sweet via claude-code
+- Acted on the always-port rule: ported `wiki-reciprocity.py` verbatim (wired into `/wiki-lint`, with fixtures + `test_reciprocity.sh`), and the upstream self-contained `update_mechanics_test.py` (real added coverage of `ensure-wiki.py`'s `update_wiki` fast-forward, 19 checks). Fixed the ported commands/skills, which had been copied too literally (unsubstituted `{{REPO_NAME}}`, `wiki/<repo>.wiki/`, `wiki/agents/`, `scripts/` paths), now adapted to `.llm-wiki/` and `${CLAUDE_PLUGIN_ROOT}/core/...`. Full suite and CI green. See [Lessons-Learned](Lessons-Learned).
+
 ## [2026-07-22] decision | Porting discipline: always port tested code, never reinvent
 
 - by: Chris Sweet via claude-code
