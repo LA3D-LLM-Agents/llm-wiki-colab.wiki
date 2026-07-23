@@ -11,6 +11,11 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-07-22] update | Verified the index-framing gap is inherited from the template, not a porting regression
+
+- by: Chris Sweet via claude-code
+- Followed up on the 0.1.3 startup-index framing fix by comparing against the source template (`crcresearch/llm-wiki-memory-template`). The template's `session-start-hook.sh` injects the index the same way and expresses the "index in context at turn 0, memory not search" intent only in a code comment; its model-facing orientation never frames the injected index as already-read either. So the gap is inherited, not introduced during porting, and the systemMessage banner is net-new (the template has no user-visible startup banner). General lesson (frame injected context, don't just deliver it) recorded on [Lessons-Learned](Lessons-Learned).
+
 ## [2026-07-22] update | Frame the startup index as already-read (plugin 0.1.3)
 
 - by: Chris Sweet via claude-code
