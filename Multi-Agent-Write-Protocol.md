@@ -164,3 +164,4 @@ The agent does *not* need a separate reconciler, a coordinator service, a distri
 
 - [[Three-Operations]]: the wiki's read/write/lint operations; this protocol slots into the write side of ingest and lint.
 - [[Knowledge-Graph-Pipeline]]: orthogonal; the KG pipeline consumes merged `main` state, regardless of how that state was produced.
+- [[Home-and-Guest-Wikis]]: proposes reusing this protocol's `wiki_push` for the pull-before/push-after guest-write wrapper.

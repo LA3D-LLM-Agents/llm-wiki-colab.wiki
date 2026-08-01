@@ -16,6 +16,7 @@ Catalog of all wiki pages, organized by category.
 - [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture): the design decision — a monorepo with a shared neutral core plus a thin per-vendor plugin; the `.llm-wiki/` opt-in model; the MCP-operations-vs-hooks boundary; the per-machine-install lifecycle.
 - [Build-Status](Build-Status): v1 status — remotely installable, test-backed, CI green, strict opt-in, self-diagnosable via `/wiki-doctor`.
 - [Lessons-Learned](Lessons-Learned): bugs and insights from building the plugin (opt-in auto-clone, SCHEMA-overwrite, packaging gap, flaky tests, naming collision, live-test / API limit).
+- [Home-and-Guest-Wikis](Home-and-Guest-Wikis): design direction for multi-wiki sessions — the local wiki is home, others are guests, with a non-pollution behavior protocol (never cross-file, address guests explicitly, attribute across wikis, pull-before/push-after). Accepted, not yet implemented.
 
 ## Foundation (transferred from the template wiki)
 - [Wiki-LLM-Pattern](Wiki-LLM-Pattern): compounding wiki vs RAG; the three-layer architecture.

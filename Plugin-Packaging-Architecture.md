@@ -77,3 +77,4 @@ A repo-only `tests/` suite plus GitHub Actions CI: manifest validation and path-
 - [Build-Status](Build-Status), [Lessons-Learned](Lessons-Learned)
 - [Wiki-LLM-Pattern](Wiki-LLM-Pattern), [Three-Operations](Three-Operations)
 - [Verification-Gate](Verification-Gate), [Multi-Agent-Write-Protocol](Multi-Agent-Write-Protocol), [Knowledge-Graph-Pipeline](Knowledge-Graph-Pipeline)
+- [Home-and-Guest-Wikis](Home-and-Guest-Wikis): the multi-wiki guest-access layer proposed on top of this project-centric packaging.
