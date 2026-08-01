@@ -11,6 +11,12 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-08-01] decision | Home and guest wikis: a behavior protocol for multi-wiki sessions
+
+- by: Chris Sweet via claude-code
+- Recorded the design direction for the agent-centric use case (one operator reading/writing several wikis in a session): the local `.llm-wiki/` is the **home** wiki, every other is a **guest**, governed by a four-rule non-pollution protocol (never cross-file, address guests explicitly, attribute across wikis, pull-before/push-after). New page [Home-and-Guest-Wikis](Home-and-Guest-Wikis); backlinked from [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture) and [Multi-Agent-Write-Protocol](Multi-Agent-Write-Protocol); indexed under The plugin.
+- Two light changes proposed, not yet implemented: (1) reframe the SessionStart / memory-boundary language from "the wiki" to home+guests with the non-pollution rule explicit; (2) a thin foreign-write wrapper (pull → edit → attribute → push) reusing `wiki_push`, closing the remote-foreign write gap and cache-staleness hazard. Explicitly deferred (YAGNI): a working-set registry, per-wiki access ACLs, and multiple home wikis. Core stays project-centric; multi-wiki is a guest-access layer on top.
+
 ## [2026-07-22] update | Verified the index-framing gap is inherited from the template, not a porting regression
 
 - by: Chris Sweet via claude-code
