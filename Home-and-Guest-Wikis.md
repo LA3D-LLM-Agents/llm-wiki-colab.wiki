@@ -60,3 +60,4 @@ The framing decision underneath: the plugin's unit stays **one project = one wik
 - [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture): the project-centric packaging this layers on top of.
 - [Multi-Agent-Write-Protocol](Multi-Agent-Write-Protocol): the `wiki_push` machinery the guest-write wrapper reuses.
 - [Log-Entry-Attribution](Log-Entry-Attribution): the attribution line the cross-wiki stamp extends.
+- [Migrating-Template-Repos-to-the-Plugin](Migrating-Template-Repos-to-the-Plugin): how a repo reaches the plugin model this design assumes.
