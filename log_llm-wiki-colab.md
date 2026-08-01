@@ -11,6 +11,12 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Created the wiki structure with namespaced navigation files (Home, Index, Log, Schema).
 
+## [2026-08-01] ingest | Migration how-to: template repos → the plugin
+
+- by: Chris Sweet via claude-code
+- Filed [Migrating-Template-Repos-to-the-Plugin](Migrating-Template-Repos-to-the-Plugin): the two-independent-systems model (plugin opt-in via `.llm-wiki/` vs in-repo template machinery), the attach → retire → verify procedure, and the three-class template footprint (pure duplicate / possibly-customized / precious wiki content) that makes blind removal unsafe. Grounded in an inspection of `../llm-wiki-test-harness` and the plugin's `/wiki-init` + `/wiki-doctor` command docs.
+- Recorded the design decision **not** to ship a removal script (an uninstaller re-creates the vendored-machinery drift the plugin removes); removal is detection-first in `/wiki-doctor` (net-new remnant classifier that emits `git rm` lines, advisory, never deletes) plus a git-native one-liner. A script only earns its place at scale, and then as a `--dry-run`, manifest-driven remover. Indexed under The plugin; backlinked from [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture) and [Home-and-Guest-Wikis](Home-and-Guest-Wikis).
+
 ## [2026-08-01] decision | Home and guest wikis: a behavior protocol for multi-wiki sessions
 
 - by: Chris Sweet via claude-code
