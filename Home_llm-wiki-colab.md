@@ -20,6 +20,7 @@ Durable memory for the **llm-wiki plugin**: a Claude Code (and later Cursor) plu
 - [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture) — the design decision: a monorepo with a shared neutral core plus a thin per-vendor plugin, and the `.llm-wiki/` opt-in model.
 - [Build-Status](Build-Status) — v1 status: remotely installable, test-backed, CI green, strict opt-in.
 - [Lessons-Learned](Lessons-Learned) — bugs and insights from building it.
+- [Disposition-Reframe](Disposition-Reframe) — **active**: moving the ingest disposition reframe from the `wiki-source` skill to the SCHEMA template for cross-harness reach; tracked branch work.
 
 ### Foundation (the pattern it implements)
 - [Wiki-LLM-Pattern](Wiki-LLM-Pattern), [Three-Operations](Three-Operations), [Typed-Edges-and-Frontmatter](Typed-Edges-and-Frontmatter)

@@ -18,6 +18,7 @@ Catalog of all wiki pages, organized by category.
 - [Lessons-Learned](Lessons-Learned): bugs and insights from building the plugin (opt-in auto-clone, SCHEMA-overwrite, packaging gap, flaky tests, naming collision, live-test / API limit).
 - [Home-and-Guest-Wikis](Home-and-Guest-Wikis): design direction for multi-wiki sessions — the local wiki is home, others are guests, with a non-pollution behavior protocol (never cross-file, address guests explicitly, attribute across wikis, pull-before/push-after). Accepted, not yet implemented.
 - [Migrating-Template-Repos-to-the-Plugin](Migrating-Template-Repos-to-the-Plugin): how-to for moving an old fork-and-run template repo to the machine-global plugin — attach the wiki as `.llm-wiki/`, retire the in-repo machinery, and why removal is detection-first (`/wiki-doctor`) + git-native rather than a shipped uninstaller.
+- [Disposition-Reframe](Disposition-Reframe): active recipe work — moving the ingest disposition reframe (preserve specifics as first-class retrievable structure) from the `wiki-source` skill (`recipe/disposition-capture`) to the SCHEMA template for cross-harness reach; the `disposition-in-schema` branch and the test harness's committed-plugin-ref approach.
 
 ## Foundation (transferred from the template wiki)
 - [Wiki-LLM-Pattern](Wiki-LLM-Pattern): compounding wiki vs RAG; the three-layer architecture.
