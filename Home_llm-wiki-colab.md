@@ -21,6 +21,7 @@ Durable memory for the **llm-wiki plugin**: a Claude Code (and later Cursor) plu
 - [Build-Status](Build-Status) — v1 status: remotely installable, test-backed, CI green, strict opt-in.
 - [Lessons-Learned](Lessons-Learned) — bugs and insights from building it.
 - [Disposition-Reframe](Disposition-Reframe) — **active**: moving the ingest disposition reframe from the `wiki-source` skill to the SCHEMA template for cross-harness reach; tracked branch work.
+- [Write-Discipline-Delivery](Write-Discipline-Delivery) — **active/design**: one authored discipline spliced into SCHEMA + guidance + skills; structural pre-commit gate; `_<repo>` namespace removal. The definitive delivery architecture.
 
 ### Foundation (the pattern it implements)
 - [Wiki-LLM-Pattern](Wiki-LLM-Pattern), [Three-Operations](Three-Operations), [Typed-Edges-and-Frontmatter](Typed-Edges-and-Frontmatter)
