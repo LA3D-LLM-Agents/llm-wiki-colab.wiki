@@ -58,6 +58,7 @@ The framing decision underneath: the plugin's unit stays **one project = one wik
 ## See also
 
 - [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture): the project-centric packaging this layers on top of.
+- [Rulings](Rulings): R2 keeps the namespaced navigation files, for reading several wikis in one session.
 - [Multi-Agent-Write-Protocol](Multi-Agent-Write-Protocol): the `wiki_push` machinery the guest-write wrapper reuses.
 - [Log-Entry-Attribution](Log-Entry-Attribution): the attribution line the cross-wiki stamp extends.
 - [Migrating-Template-Repos-to-the-Plugin](Migrating-Template-Repos-to-the-Plugin): how a repo reaches the plugin model this design assumes.

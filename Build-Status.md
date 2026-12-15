@@ -7,6 +7,8 @@ tags: [plugin, status]
 
 # Build status
 
+> **Status note (2026-12-14):** this page describes v1 (July 2026). The plugin has since been restructured: three harness subtrees built from one source, `/wiki-doctor` retired, the knowledge-graph build and the multi-writer protocol removed in 0.4.0. For the current release see [Release-0.5.1](Release-0.5.1); for the open critical bug see [Limitation-SessionStart-Output-Truncation](Limitation-SessionStart-Output-Truncation).
+
 Current state of the llm-wiki plugin. v1 scope: the Claude Code adapter only (the MCP server and Cursor adapter are deferred).
 
 ## Shipped and verified (v1)
@@ -34,3 +36,4 @@ Current state of the llm-wiki plugin. v1 scope: the Claude Code adapter only (th
 ## See also
 
 - [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture), [Lessons-Learned](Lessons-Learned)
+- [Release-0.5.1](Release-0.5.1), [Rulings](Rulings), [Limitation-SessionStart-Output-Truncation](Limitation-SessionStart-Output-Truncation)

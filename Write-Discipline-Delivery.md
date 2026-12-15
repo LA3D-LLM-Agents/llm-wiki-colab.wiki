@@ -94,6 +94,7 @@ Changes required (all in `core/`):
 - SCHEMA-placement probe (branch `disposition-in-schema`, 1 paper via the harness `--plugin-ref` runner): the agent read SCHEMA and preserved the SDL specifics (cost tiers, six-campaign yields as a case-studies table, named systems as pages); gate clean; traceable to plugin SHA `60afe23`. n=1, a mechanism probe, not proof.
 
 ## See also
+- [Rulings](Rulings): R2 (2026-12-14) keeps the `_<repo>` namespace, which is later than the namespace-removal proposal on this page
 - [[Disposition-Reframe]] — the earlier (superseded) skill-placement decision and the disposition evidence
 - [[Verification-Gate]] — the agent-run four-criteria gate this deterministic gate hardens
 - [[Three-Operations]] — Ingest / Query / Lint; this reshapes the write operations

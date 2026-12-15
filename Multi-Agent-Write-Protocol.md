@@ -8,6 +8,8 @@ tags: [protocol, multi-agent, concurrency, occ, collision-free, design, not-yet-
 
 # Multi-Agent Write Protocol
 
+> **Status note (2026-12-14):** the `wiki_push` wrapper was removed from the plugin in 0.4.0. Skills commit locally and push only when asked, with no collision handling. See [Release-0.5.1](Release-0.5.1).
+
 
 A write protocol for wikis that have multiple LLM-agent writers and (by assumption) no human writers. Prevents push-level collisions by construction: agents work directly on local `main` (standard git workflow), and a thin `wiki-push` wrapper handles conflict resolution only when an optimistic push is rejected. A complementary `session_start` hook keeps the agent's read view fresh.
 

@@ -45,4 +45,5 @@ Live behavioral testing in a real Claude Code session, run from a freshly-instan
 
 - [PostToolUse-Hook](PostToolUse-Hook)
 - [Verification-Gate](Verification-Gate)
+- [Limitation-SessionStart-Output-Truncation](Limitation-SessionStart-Output-Truncation): a second way hook output fails to reach the model
 - [Lesson-Validation-Methodology](Lesson-Validation-Methodology)

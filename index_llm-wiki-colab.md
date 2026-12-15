@@ -15,6 +15,8 @@ Catalog of all wiki pages, organized by category.
 ## The plugin
 - [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture): the design decision — a monorepo with a shared neutral core plus a thin per-vendor plugin; the `.llm-wiki/` opt-in model; the MCP-operations-vs-hooks boundary; the per-machine-install lifecycle.
 - [Build-Status](Build-Status): v1 status — remotely installable, test-backed, CI green, strict opt-in, self-diagnosable via `/wiki-doctor`.
+- [Release-0.5.1](Release-0.5.1): the 0.5.1 release (2026-12-14): what shipped, how it was cut without Cursor, live test results, and the outcome of each open issue.
+- [Rulings](Rulings): standing decisions with reasons and reopening conditions (SCHEMA not migrated, namespaced files, opt-in silence, #14 hold, graph not on the query path).
 - [Lessons-Learned](Lessons-Learned): bugs and insights from building the plugin (opt-in auto-clone, SCHEMA-overwrite, packaging gap, flaky tests, naming collision, live-test / API limit).
 - [Home-and-Guest-Wikis](Home-and-Guest-Wikis): design direction for multi-wiki sessions — the local wiki is home, others are guests, with a non-pollution behavior protocol (never cross-file, address guests explicitly, attribute across wikis, pull-before/push-after). Accepted, not yet implemented.
 - [Migrating-Template-Repos-to-the-Plugin](Migrating-Template-Repos-to-the-Plugin): how-to for moving an old fork-and-run template repo to the machine-global plugin — attach the wiki as `.llm-wiki/`, retire the in-repo machinery, and why removal is detection-first (`/wiki-doctor`) + git-native rather than a shipped uninstaller.
@@ -45,4 +47,5 @@ Catalog of all wiki pages, organized by category.
 ## Open limitations (transferred)
 - [Limitation-Prompt-Injection-Residual](Limitation-Prompt-Injection-Residual): dominant residual risk.
 - [Limitation-Inverse-Edges-Missing](Limitation-Inverse-Edges-Missing): no declared edge inverses.
+- [Limitation-SessionStart-Output-Truncation](Limitation-SessionStart-Output-Truncation): critical, issue #14: session-start output over the hook limit is cut to 2 KB, so the instructions, index and log never reach the model.
 - [Limitation-Untested-Overlays](Limitation-Untested-Overlays): Cursor / none not behaviorally validated.

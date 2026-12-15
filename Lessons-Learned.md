@@ -59,4 +59,5 @@ Porting the scaffolder required removing its `CLAUDE.md` writer (guidance rides 
 ## See also
 
 - [Plugin-Packaging-Architecture](Plugin-Packaging-Architecture), [Build-Status](Build-Status)
+- [Release-0.5.1](Release-0.5.1): lessons from cutting that release
 - Template siblings: [Lesson-Parallel-File-Drift](Lesson-Parallel-File-Drift), [Lesson-Hook-Type-Matters](Lesson-Hook-Type-Matters), [Lesson-Gitignore-Anchor-Propagation](Lesson-Gitignore-Anchor-Propagation), [Lesson-Bash32-Empty-Array-Hazard](Lesson-Bash32-Empty-Array-Hazard), [Lesson-Validation-Methodology](Lesson-Validation-Methodology)

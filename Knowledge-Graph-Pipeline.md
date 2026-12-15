@@ -7,6 +7,8 @@ tags: [kg, sparql, retrieval]
 
 # Knowledge Graph Pipeline
 
+> **Status note (2026-12-14):** the pipeline described below was removed from this plugin in 0.4.0. It now ships as the separate `wiki-kg` plugin in `LA3D-LLM-Agents/llm-wiki-marketplace` (0.2.2 as of 2026-12-15 UTC). Paths under `core/scripts/kg/` no longer exist here. The graph has never been on the query path; see [Rulings](Rulings), R5, and [Release-0.5.1](Release-0.5.1).
+
 
 ## What it does
 
@@ -52,5 +54,6 @@ Without the typed-edge contracts, the KG collapses to a directed graph of `menti
 
 - [Wiki-LLM-Pattern](Wiki-LLM-Pattern)
 - [Typed-Edges-and-Frontmatter](Typed-Edges-and-Frontmatter)
+- [Rulings](Rulings), [Release-0.5.1](Release-0.5.1)
 - [Three-Operations](Three-Operations)
 - [Limitation-Inverse-Edges-Missing](Limitation-Inverse-Edges-Missing)
